@@ -1,0 +1,18 @@
+Dados do comportamento alimentar de patos reais (Anas platyrhynchos), obtidos através da gravação em vídeo, de indivíduos observados durante 60 segundos.
+O tempo dedicado à alimentação pelos patos reais (Anas platyrhynchos) varia em função do sexo, do habitat e do número de patos próximos?
+Margarida Baião (nº 63414), Mariana Figueiredo (nº 63521) e Rita Corte Real (nº 60817)
+Parque Oeste, Jardim da Fundação Calouste Gulbenkian, Quinta das Conchas, Parque Gonçalo Ribeiro Telles e Parque Florestal de Monsanto, em Lisboa.
+07-11-2026, 13-11-2026 e 22-11-2026
+ID, vid, loc, hab, npp, sex, per, met, pes, dia
+ID: identificador único da observação
+vid: identificador do vídeo utilizado para a observação
+loc: local onde a observação foi realizada
+hab: habitat do indivíduo observado (lago, relva ou margem)
+npp: número de patos próximos do indivíduo observado
+sex: sexo do indivíduo observado (macho ou fêmea)
+per: percentagem do tempo de observação dedicada à alimentação
+met: condições meteorológicas durante a observação
+pes: presença ou ausência de pessoas nas proximidades do indivíduo observado
+dia: data da observação
+118
+A principal limitação destes dados foi a ausência de identificação individual dos patos observados.

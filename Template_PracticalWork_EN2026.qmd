@@ -1,0 +1,271 @@
+---
+title: 'Practical work: Comportamento alimentar do Pato-Real (Anas platyrhynchos)'
+subtitle: "Exploração dos efeitos do sexo, habitat, local e agregação no tempo de alimentação"
+author: "Group D: Margarida Baiao, Mariana Figueiredo e Rita Corte Real"
+date: "`r format(Sys.Date(), '%d %B %Y')`"
+toc: true
+number-sections: true
+colorlinks: true
+format:
+  html: 
+    code-fold: true
+    html-math-method: katex
+    self-contained: true
+  pdf: 
+    geometry: 
+      - top=30mm
+      - left=20mm
+  docx: default
+editor: visual
+csl: mee.csl
+bibliography: ENrefs.bib
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+# Introduction (3/20)
+
+Os animais apresentam plasticidade comportamental em resposta às características estruturais e sociais do ambiente em que vivem. No pato-real (*Anas platyrhynchos*), uma ave aquática generalista e abundante em parques urbanos, o tempo diário é sobretudo distribuído entre atividades de locomoção, descanso e alimentação. A proporção de tempo dedicada à procura e ingestão de alimento constitui assim um indicador relevante do comportamento alimentar, podendo variar em função de diferentes fatores individuais, ambientais e sociais.
+
+As diferenças entre sexos podem ser particularmente evidentes durante o período pré-reprodutivo e de acasalamento. Nesta fase, as fêmeas tendem a dedicar mais tempo à alimentação, devido à maiores necessidades energéticas associadas à formação dos ovos, enquanto os machos podem investir mais tempo em comportamentos de vigilância e proteção da parceira (mate guarding). Por coutro lado, as características do habitat, nomeadamente as diferenças entre relva, margem e lago, podem influenciar a disponibilidade e acessibilidade dos recursos alimentares. Também a proximidade de outros indivíduos poderá afetar o comportamento alimentar, através de possíveis interações sociais, como a competição por alimento ou a vigilância coletiva.
+
+Neste contexto, é importante definir previamente os objetivos do estudo, de forma a orientar a recolha de dados e a análise dos resultados. Assim, este trabalho procura compreender de que forma diferentes características individuais, sociais e ambientais se relacionam com o comportamento alimentar dos patos-reais em parques urbanos de Lisboa.
+
+## Some tips
+
+These papers here might provide help and guidance for your task.
+
+- @Baillie2022 - how to start looking at the data
+
+- @Popovic2024 - overarching principles for reliable statistical ecology
+
+- @Zuur2009 - how to explore data before proper analysis
+
+- @Zuur2016 - how to report results from a regression analysis
+
+- @Broman2017 - how to organize data for further analysis
+
+These papers also provide a way for me to show you hot to have automatic references in this report. For that to happen, all the work you cite must be included in the file `ENrefs.bib`, in the bibtext format. This file as well as a formatting file `mee.cls` must be in the same folder as the quarto `.qmd` file. If you do not have a reference manager that handles `.bib` format, this is the time to get one. JABREF <https://www.jabref.org/>is a free reliable option.
+
+## The question (1/20)
+
+O tempo dedicado à alimentação pelos patos-reais ([Anas platyrhynchos]{.underline}) varia em função do sexo, do habitat e do número de patos próximos?
+
+## The data (1/20)
+
+- the data .xlsx: GroupD_EN2026PW.xlsx
+- the metadata .txt: GroupD_EN2026PW.txt
+- this report compiled as a .pdf (preferred)
+
+The data and all the files, including all the code, used for this project should be hosted in a github repository. This should be created under any user (if one of you has an account,m use it, if not, one of you must create one) and then in a repository named `Group*_EN2026PW.txt` where the "\*" is replaced by your moodle based group name.
+
+- Y response (continuous): Percentagem de tempo dedicada à alimentação (per), calculada a partir do tempo (em segundos) dedicado à procura e ingestão de alimento durante 60 segundos de observação
+
+- X1 explanatory (binary): Sexo do indivíduo observado (sex) - macho vs fêmea
+
+- X2 explanatory (categorical): Habitat (hab) onde o indivíduo observado se encontrava durante o tempo de observação - relva, margem e lago
+
+- X3 explanatory (continuous): Número de patos próximos (npp) do pato que estava a ser observado, esta variável discreta foi avaliada como contínua considerando que valores superiores sucessivamente maiores representam um aumento do número de patos próximos
+
+X4 explanatory (categorical): Local (loc) onde selecionámos os patos aleatoriamente e realizámos as observações - Parque Oeste, Quinta das Conchas, Jardim Gulbenkian, Jardim Gonçalo Ribeiro e Parque Monsanto
+
+X5 explanatory (categorical): Metereologia (met) durante o momento de observação - nublado, chuva, sol
+
+X6 explanatory (binary): Presença/ ausência de pessoas (pes) perto do pato que estava a ser observado, a nossa pressença não foi contabilizada- presença, ausência
+
+X7 explanatory (categorical): Dia (dia) em que as observações foram realizadas
+
+X8 explanatory (categorical): Número de identificação do pato observado (ID)
+
+????ADICIONAR AS VARIÁVEIS INTERMÉDIAS????? E O VÍDEO?????
+
+# Methods (3/20)
+
+Realizámos um estudo observacional em 5 parques urbanos de Lisboa, ao longo de 3 dias, tendo obtido um total de 118 observações.
+
+Em cada parque, os indivíduos foram selecionados aleatoriamente. Inicialmente, contabilizámos os patos presentes, seguindo uma ordem de observação da esquerda para a direita. Posteriormente, foi gerado um número aleatório, correspondente ao indivíduo a observar, de modo a minimizar possíveis enviesamentos na seleção dos indivíduos.
+
+Cada pato selecionado foi filmado durante 60 segundos. Posteriormente, os vídeos foram analisados para determinar o tempo dedicado à procura e ingestão de alimento. Para padronizar esta avaliação, utilizámos a orientação do bico para baixo como indicador visual de comportamento alimentar. O tempo registado foi posteriormente convertido numa percentagem relativamente à duração total da observação.
+
+Cada parque foi visitado apenas uma vez e dentro de cada parque fomos mudando de local de modo a ter acesso a mais patos e tentar reduzir a pseudoreplicação.
+
+Por fim, os dados foram organizados numa base de dados estruturada, acompanhada pelos respetivos metadados, permitindo registar as variáveis recolhidas e os procedimentos utilizados.
+
+## Read the data in (1/20)
+
+```{r}
+library(readxl)
+patos <- read_excel("GroupD_EN2026PW.xlsx", sheet = "Dados")
+```
+
+# Exploratory Data Analysis (4/20)
+
+*Explore the data visually and describe it using plots and summary statistics that you think are relevant, in particular highlighting results that might be relevant for your research question. No modelling or analysis is required/expected, but you can have models or analysis if you want.*
+
+*Include in here at the very least 3 graphics: y\~X1; Y\~X2 and Y\~X3, with appropriate labels, units and captions*
+
+**Análise dos dados**
+
+```{r}
+str(patos)
+```
+
+```{r}
+summary(patos)
+```
+
+```{r}
+# Converter ID e dia para texto 
+patos$ID <- as.character(patos$ID) 
+patos$dia <- as.character(patos$dia)
+
+# Definir os Factores
+patos$sex <- as.factor(patos$sex) # apesar de estar definida como uma variável fatorial o R vai tratar como uma variável binária porque só tem 2 níveis (este era o objetivo)
+patos$hab <- factor(patos$hab) 
+patos$loc <- as.factor(patos$loc)
+patos$met <- as.factor(patos$met)
+patos$pes <- as.factor(patos$pes)
+patos$dia <- as.factor(patos$dia)
+
+# confirmar a nova estrutura
+summary(patos)
+```
+
+**Gráficos**
+
+```{r}
+boxplot(per ~ sex, 
+        data = patos, 
+        col = c("pink", "lightblue"),
+        xlab = "Sexo",
+        ylab = "Tempo de alimentação (%)",
+        main = "Percentagem do tempo de alimentação por sexo")
+
+median(patos$per[patos$sex == "fêmea"])
+median(patos$per[patos$sex == "macho"])
+
+
+boxplot(per ~ hab, 
+        data = patos, 
+        col = c("lightblue", "lightyellow", "lightgreen"),
+        xlab = "Habitat",
+        ylab = "Tempo de alimentação (%)",
+        main = "Percentagem do tempo de alimentação por habitat")
+
+median(patos$per[patos$hab == "lago"])
+median(patos$per[patos$hab == "margem"])
+median(patos$per[patos$hab == "relva"])
+
+plot(per ~ npp, 
+     data = patos,
+     xlab = "Número de patos próximos",
+     ylab = "Tempo de alimentação (%)",
+     main = "Variação da % do tempo de alimentação pelo nº de patos próximos",
+     pch = 16,
+     col = "salmon")
+
+
+```
+
+```{r}
+par(mar = c(10, 4, 4, 2)) # serve para aumentar a margem do gráfico, de modo a que a legenda do eixo x caiba 
+# c(baixo, esquerda, cima, direita)
+boxplot(per ~ loc, 
+        data = patos, 
+        col = c("lightblue", "blueviolet", "plum","pink", "salmon"),
+        xlab = "",
+        ylab = "Tempo de alimentação (%)",
+        main = "Percentagem do tempo de alimentação por local",
+        las = 2)
+
+mtext("Local", side = 1, line = 8)
+
+median(patos$per[patos$loc == "Jardim Gonçalo Ribeiro"])
+median(patos$per[patos$loc == "Jardim Gulbenkian"])
+median(patos$per[patos$loc == "Parque Monsanto"])
+median(patos$per[patos$loc == "Parque Oeste"])
+median(patos$per[patos$loc == "Quinta das Conchas"])
+
+par()$mar
+par(mar = c(5.1, 4.1, 4.1, 2.1))
+
+boxplot(per ~ pes, 
+        data = patos, 
+        col = c("beige", "plum"),
+        xlab = "Pessoas",
+        ylab = "Tempo de alimentação (%)",
+        main = "Percentagem do tempo de alimentação por presença de pessoas")
+```
+
+```{r}
+# Contagem exata e percentagem de Zeros total (Zero Inflation) 
+num_zeros <- sum(patos$per == 0) 
+total_obs <- nrow(patos) 
+pct_zeros <- (num_zeros / total_obs) * 100 
+
+cat("Total de Zeros:", num_zeros, "em", total_obs, "(", round(pct_zeros, 2), "%)\n") 
+
+# Contagem exata e percentagem de Zeros por habitat
+num_zer_hab <- table(patos$hab[patos$per == 0])
+total_hab <- table(patos$hab)
+
+pct_lago <- (num_zer_hab[1] / total_hab[1]) * 100
+pct_margem <- (num_zer_hab[2] / total_hab[2]) * 100
+pct_relva <- (num_zer_hab[3] / total_hab[3]) * 100
+
+cat("Total de Zeros no lago:", num_zer_hab[1], "/", total_hab[1],
+    "(", round(pct_lago, 2), "%)\n",
+    "Total de zeros na margem:", num_zer_hab[2], "/", total_hab[2],
+    "(", round(pct_margem, 2), "%)\n",
+    "Total de zeros na relva:", num_zer_hab[3], "/", total_hab[3],
+    "(", round(pct_relva, 2), "%)\n")
+```
+
+```{r}
+library(ggplot2)
+
+ggplot(patos, aes(x = npp, y = per)) +
+  geom_point() +
+  facet_wrap(~hab) +
+  labs(x = "Número de patos próximos",
+       y = "Tempo de alimentação (%)",
+       title = "Tempo de alimentação em função dos patos próximos por habitat")
+```
+
+# Discussion (4/20)
+
+*Add any relevant insights and discussion topics here*
+
+*This section text should be no more than 300 words*
+
+## Answering the question (1/20)
+
+*Describe if your data contained relevant information to answer the initial question, what were your conclusions and discuss the results given other references on the topic.*
+
+*This section text should be no more than 200 words*
+
+## If repeating the work (1/20)
+
+Se repetíssemos este trabalho, procuraríamos melhorar alguns aspetos do desenho experimental e do processo de recolha de dados.
+
+Em primeiro lugar, tentaríamos equilibrar a amostragem entre sexos, habitats e locais, de modo a melhorar a representatividade dos dados e permitir comparações mais consistentes.
+
+Procuraríamos também reduzir o risco de pseudoreplicação, através de uma melhor distribuição temporal e espacial das observações e, sempre que possível, da identificação individual dos patos, evitando a repetição de indivíduos.
+
+Relativamente à recolha de dados, procuraríamos padronizar melhor as condições de observação, nomeadamente os critérios utilizados para determinar a proximidade de pessoas e patos, defenindo um raio/distância de observação.
+
+Ao nível da análise estatística, procuraríamos utilizar modelos que considerassem as características dos dados recolhidos, nomeadamente a elevada frequência de valores nulos e a possível dependência entre observações do mesmo local, considerando a utilização dos modelos zero inflated model e GLMM.
+
+Por último, os resultados obidos levantaram novas questões, nomeadamente se as diferenças entre habitats estarão relacionadas com a disponibilidade de alimento, a perturbação humana ou a competição/presença de outros indivíduos.
+
+# Data collection
+
+This is not a grade section but it is mandatory. It does not contribute to the page limits above. Provide here photograph evidence of the data collection stage. We want to see you all collecting the data, the data collection setting, organisms, layout etc, and hopefully you having some fun while doing it. There is no limit to the number of photos provided, but we expect to see 3-5 photos at least where all members of the group appear in at least 1 photo.
+
+![An example figure: Rímel doing data collection at the beach](examplefig.png)
+
+# References (1/20)
+
+*The cited references will appear here, already formatted using the Methods in Ecology and Evolution format (as per the instructions in the file mee.cls, which you do not need to touch). Use references to frame the problem, to support you research question and or discussing the results.*
