@@ -1,7 +1,7 @@
 ---
 title: 'Practical work: Comportamento alimentar do Pato-Real (Anas platyrhynchos)'
 subtitle: "Exploração dos efeitos do sexo, habitat, local e agregação no tempo de alimentação"
-author: "Group D: Margarida Baiao, Mariana Figueiredo e Rita Corte Real"
+author: "Group D: Margarida Baião, Mariana Figueiredo e Rita Corte Real"
 date: "`r format(Sys.Date(), '%d %B %Y')`"
 toc: true
 number-sections: true
@@ -69,15 +69,15 @@ The data and all the files, including all the code, used for this project should
 
 - X3 explanatory (continuous): Número de patos próximos (npp) do pato que estava a ser observado, esta variável discreta foi avaliada como contínua considerando que valores superiores sucessivamente maiores representam um aumento do número de patos próximos
 
-X4 explanatory (categorical): Local (loc) onde selecionámos os patos aleatoriamente e realizámos as observações - Parque Oeste, Quinta das Conchas, Jardim Gulbenkian, Jardim Gonçalo Ribeiro e Parque Monsanto
+- X4 explanatory (categorical): Local (loc) onde selecionámos os patos aleatoriamente e realizámos as observações - Parque Oeste, Quinta das Conchas, Jardim Gulbenkian, Jardim Gonçalo Ribeiro e Parque Monsanto
 
-X5 explanatory (categorical): Metereologia (met) durante o momento de observação - nublado, chuva, sol
+- X5 explanatory (categorical): Metereologia (met) durante o momento de observação - nublado, chuva, sol
 
-X6 explanatory (binary): Presença/ ausência de pessoas (pes) perto do pato que estava a ser observado, a nossa pressença não foi contabilizada- presença, ausência
+- X6 explanatory (binary): Presença/ ausência de pessoas (pes) perto do pato que estava a ser observado, a nossa pressença não foi contabilizada- presença, ausência
 
-X7 explanatory (categorical): Dia (dia) em que as observações foram realizadas
+- X7 explanatory (categorical): Dia (dia) em que as observações foram realizadas
 
-X8 explanatory (categorical): Número de identificação do pato observado (ID)
+- X8 explanatory (categorical): Número de identificação do pato observado (ID)
 
 ????ADICIONAR AS VARIÁVEIS INTERMÉDIAS????? E O VÍDEO?????
 
@@ -113,10 +113,6 @@ str(patos)
 ```
 
 ```{r}
-summary(patos)
-```
-
-```{r}
 # Converter ID e dia para texto 
 patos$ID <- as.character(patos$ID) 
 patos$dia <- as.character(patos$dia)
@@ -131,6 +127,30 @@ patos$dia <- as.factor(patos$dia)
 
 # confirmar a nova estrutura
 summary(patos)
+```
+
+```{r}
+# Contagem exata e percentagem de Zeros total (Zero Inflation) 
+num_zeros <- sum(patos$per == 0) 
+total_obs <- nrow(patos) 
+pct_zeros <- (num_zeros / total_obs) * 100 
+
+cat("Total de Zeros:", num_zeros, "em", total_obs, "(", round(pct_zeros, 2), "%)\n") 
+
+# Contagem exata e percentagem de Zeros por habitat
+num_zer_hab <- table(patos$hab[patos$per == 0])
+total_hab <- table(patos$hab)
+
+pct_lago <- (num_zer_hab[1] / total_hab[1]) * 100
+pct_margem <- (num_zer_hab[2] / total_hab[2]) * 100
+pct_relva <- (num_zer_hab[3] / total_hab[3]) * 100
+
+cat("Total de Zeros no lago:", num_zer_hab[1], "/", total_hab[1],
+    "(", round(pct_lago, 2), "%)\n",
+    "Total de zeros na margem:", num_zer_hab[2], "/", total_hab[2],
+    "(", round(pct_margem, 2), "%)\n",
+    "Total de zeros na relva:", num_zer_hab[3], "/", total_hab[3],
+    "(", round(pct_relva, 2), "%)\n")
 ```
 
 **Gráficos**
@@ -190,48 +210,6 @@ median(patos$per[patos$loc == "Quinta das Conchas"])
 
 par()$mar
 par(mar = c(5.1, 4.1, 4.1, 2.1))
-
-boxplot(per ~ pes, 
-        data = patos, 
-        col = c("beige", "plum"),
-        xlab = "Pessoas",
-        ylab = "Tempo de alimentação (%)",
-        main = "Percentagem do tempo de alimentação por presença de pessoas")
-```
-
-```{r}
-# Contagem exata e percentagem de Zeros total (Zero Inflation) 
-num_zeros <- sum(patos$per == 0) 
-total_obs <- nrow(patos) 
-pct_zeros <- (num_zeros / total_obs) * 100 
-
-cat("Total de Zeros:", num_zeros, "em", total_obs, "(", round(pct_zeros, 2), "%)\n") 
-
-# Contagem exata e percentagem de Zeros por habitat
-num_zer_hab <- table(patos$hab[patos$per == 0])
-total_hab <- table(patos$hab)
-
-pct_lago <- (num_zer_hab[1] / total_hab[1]) * 100
-pct_margem <- (num_zer_hab[2] / total_hab[2]) * 100
-pct_relva <- (num_zer_hab[3] / total_hab[3]) * 100
-
-cat("Total de Zeros no lago:", num_zer_hab[1], "/", total_hab[1],
-    "(", round(pct_lago, 2), "%)\n",
-    "Total de zeros na margem:", num_zer_hab[2], "/", total_hab[2],
-    "(", round(pct_margem, 2), "%)\n",
-    "Total de zeros na relva:", num_zer_hab[3], "/", total_hab[3],
-    "(", round(pct_relva, 2), "%)\n")
-```
-
-```{r}
-library(ggplot2)
-
-ggplot(patos, aes(x = npp, y = per)) +
-  geom_point() +
-  facet_wrap(~hab) +
-  labs(x = "Número de patos próximos",
-       y = "Tempo de alimentação (%)",
-       title = "Tempo de alimentação em função dos patos próximos por habitat")
 ```
 
 # Discussion (4/20)
@@ -262,9 +240,47 @@ Por último, os resultados obidos levantaram novas questões, nomeadamente se as
 
 # Data collection
 
-This is not a grade section but it is mandatory. It does not contribute to the page limits above. Provide here photograph evidence of the data collection stage. We want to see you all collecting the data, the data collection setting, organisms, layout etc, and hopefully you having some fun while doing it. There is no limit to the number of photos provided, but we expect to see 3-5 photos at least where all members of the group appear in at least 1 photo.
+![Margarida Baião a recolher dados no Parque Oeste](Imagens/1.jpeg){width="59"}
 
-![An example figure: Rímel doing data collection at the beach](examplefig.png)
+![Mariana Figueiredo a recolher dados no Parque Oeste](Imagens/2.jpeg){width="59"}
+
+![Rita Corte Real a recolher dados no Parque Oeste](Imagens/3.jpeg){width="59"}
+
+![Grupo no Parque Oeste](Imagens/5.jpeg){width="59" height="53"}
+
+![Margarida Baião e Rita Corte Real a recolher dados na Quinta das Conchas](Imagens/4.jpeg){width="59"}
+
+![Observação de patos-reais no Parque Monsanto](Imagens/6.jpeg){width="59" height="45"}
+
+![Observação de patos-reais no Jardim Gonçalo Ribeiro](Imagens/7.jpeg){width="59"}
+
+![Observação de patos-reais no Jardim Gulbenkian](Imagens/8.jpeg){width="59"}
+
+![Observação de patos-reais na Quinta das Conchas](Imagens/9.jpeg){width="59"}
+
+![Observação de patos-reais no Parque Oeste](Imagens/10.jpeg){width="59"}
+
+**Appendices**
+
+```{r}
+library(ggplot2)
+
+ggplot(patos, aes(x = npp, y = per)) +
+  geom_point() +
+  facet_wrap(~hab) +
+  labs(x = "Número de patos próximos",
+       y = "Tempo de alimentação (%)",
+       title = "Tempo de alimentação em função dos patos próximos por habitat")
+```
+
+```{r}
+boxplot(per ~ pes, 
+        data = patos, 
+        col = c("beige", "plum"),
+        xlab = "Pessoas",
+        ylab = "Tempo de alimentação (%)",
+        main = "Percentagem do tempo de alimentação por presença de pessoas")
+```
 
 # References (1/20)
 
